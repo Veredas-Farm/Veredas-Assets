@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dhurevhhqid6p"
+
+[deps]
+
+files=["res://assets/galeria/indice.arquivo.translation", "res://assets/galeria/indice.repixelate.translation", "res://assets/galeria/indice.id.translation", "res://assets/galeria/indice.pai.translation", "res://assets/galeria/indice.estilo.translation", "res://assets/galeria/indice.en.translation", "res://assets/galeria/indice.seed.translation", "res://assets/galeria/indice.denoise.translation", "res://assets/galeria/indice.review.translation", "res://assets/galeria/indice.tags.translation", "res://assets/galeria/indice.criada.translation", "res://assets/galeria/indice.prompt.translation"]
+
+source_file="res://assets/galeria/indice.csv"
+dest_files=["res://assets/galeria/indice.arquivo.translation", "res://assets/galeria/indice.repixelate.translation", "res://assets/galeria/indice.id.translation", "res://assets/galeria/indice.pai.translation", "res://assets/galeria/indice.estilo.translation", "res://assets/galeria/indice.en.translation", "res://assets/galeria/indice.seed.translation", "res://assets/galeria/indice.denoise.translation", "res://assets/galeria/indice.review.translation", "res://assets/galeria/indice.tags.translation", "res://assets/galeria/indice.criada.translation", "res://assets/galeria/indice.prompt.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
