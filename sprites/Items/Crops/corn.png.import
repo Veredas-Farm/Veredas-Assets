@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dyilwecmvw8o5"
-path="res://.godot/imported/ferramentas.png-b3a22a5da8410e57b6643956b0b85c52.ctex"
+uid="uid://c10u2d08eirn"
+path="res://.godot/imported/corn.png-94c771ae522d417f8081dfb685b44885.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/ferramentas.png"
-dest_files=["res://.godot/imported/ferramentas.png-b3a22a5da8410e57b6643956b0b85c52.ctex"]
+source_file="res://assets/sprites/Items/Crops/corn.png"
+dest_files=["res://.godot/imported/corn.png-94c771ae522d417f8081dfb685b44885.ctex"]
 
 [params]
 
