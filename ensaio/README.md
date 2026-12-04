@@ -366,6 +366,14 @@ dos recoloridos em `entrega/construcoes-splash/` e `entrega/flora-splash/`.
 Casa e curral vindos do recorte do splash ficaram bons, mas têm outra planta;
 usar pede cena e colisão novas.
 
+Experimento do rio (branch `ensaio/splash-rio` nos dois repositórios):
+`splash_pinta.py ... --rio` troca o lago da borda noroeste por um rio de 5 a 9
+células de largura que serpenteia de norte a sul (`RIO`, pontos do eixo). O eixo
+passa pelo píer, fica a oeste da estrada e da casa, e tem terra nas duas margens.
+17 cercas que caíam na água saem da `FenceLayer`. Prévias em
+`entrega/mapas/splash-rio-*.png`. Não conferido: som ambiente da água, pesca e o
+que mais dependa da posição do lago antigo; save antigo guarda a flora do lago.
+
 Em aberto:
 - Day/night: `ciclo_dia_noite.gd` tinge a tela por hora; as cores acima são as do meio-dia.
 - Tronco das árvores novas sai verde-escuro (pouco marrom na paleta).
