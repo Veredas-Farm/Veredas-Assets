@@ -103,6 +103,44 @@ def vertex_classes(cells, old_meta, new_meta):
     return {k: v.most_common(1)[0][0] for k, v in votes.items()}, split
 
 
+# rio sinuoso (--rio): pontos (y, x) do eixo, em células. Passa pelo píer (8, 3),
+# fica a oeste da estrada (x = 13 em y = 4, x = 38 daí para o sul) e da casa/galpão.
+RIO = [(-46, 23), (-36, 27), (-24, 15), (-10, 7), (3, 6), (14, 9), (26, 23), (38, 28), (50, 16), (60, 7), (71, 6)]
+
+
+def river(vtx, seed):
+    """Troca o lago da borda noroeste por um rio que serpenteia de norte a sul."""
+    from scipy.interpolate import PchipInterpolator
+    pts = np.array(RIO, float)
+    t = np.linspace(pts[0, 0], pts[-1, 0], 2000)
+    axis = np.stack([PchipInterpolator(pts[:, 0], pts[:, 1])(t), t], 1)  # (x, y)
+    xs = [k[0] for k in vtx]
+    ys = [k[1] for k in vtx]
+    shape = (max(ys) - min(ys) + 1, max(xs) - min(xs) + 1)
+    half = 2.6 + 1.8 * fbm(shape, 8, seed + 40)  # meia largura, 2.6 a 4.4 células
+    out = {}
+    for (x, y), c in vtx.items():
+        d = np.hypot(axis[:, 0] - x, axis[:, 1] - y).min()
+        wet = d < half[y - min(ys), x - min(xs)]
+        out[(x, y)] = W if wet and c != P else (G if c == W else c)
+    return out
+
+
+def clear_fence(text, vtx):
+    """Tira da FenceLayer as cercas que ficaram dentro da água."""
+    cells, head, m = decode(text, "FenceLayer")
+    node = text[m.start(1):m.end(1)]
+    ox, oy = map(float, re.search(r"position = Vector2\(([-\d.]+), ([-\d.]+)\)", node).groups())
+    keep = collections.OrderedDict()
+    for (x, y), v in cells.items():
+        px, py = ox + 16 + (x - y) * 16, oy + 8 + (x + y) * 8
+        a, b = (px - 16) / 16, (py - 8) / 8
+        tx, ty = round((a + b) / 2), round((b - a) / 2)
+        if not any(vtx.get((tx + dx, ty + dy)) == W for dx, dy in VTX):
+            keep[(x, y)] = v
+    return encode(text, "FenceLayer", head, keep), len(cells) - len(keep)
+
+
 def paint(cells, vtx, seed):
     xs = [k[0] for k in vtx]
     ys = [k[1] for k in vtx]
@@ -254,6 +292,7 @@ def main():
     ap.add_argument("--res", default="res://assets/ensaio/entrega/terreno-splash")
     ap.add_argument("--old", default=str(here / "entrega/terreno-moss-agua/terrain_atlas.json"))
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--rio", action="store_true", help="experimento: troca o lago por um rio sinuoso")
     a = ap.parse_args()
     kit = Path(a.kitdir)
     meta = json.loads((kit / "terrain_atlas.json").read_text())
@@ -264,6 +303,10 @@ def main():
     vtx, split = vertex_classes(cells, old, meta)
     if split:
         print("aviso:", split, "vértices com classes diferentes entre células vizinhas")
+    if a.rio:
+        vtx = river(vtx, a.seed)
+        text, gone = clear_fence(text, vtx)
+        print("rio: cercas removidas da água:", gone)
     corner_map, info = paint(cells, vtx, a.seed)
     text, typed, new = patch_tileset(text, meta)
     idx = tile_index(meta, defined_tiles(text))
