@@ -348,8 +348,13 @@ os traços de 1 px de altura; a água fica quase lisa, como o rio do splash.
 Lote `s02` (`specs/splash/s02.json`): img2img do moss-pixel sobre recortes do splash
 ampliados em nearest (`specs/splash/bases/`, 64 px -> 1024): casa, buriti, moitas,
 curral, textura de água e de campo. Resultado em `runs/s02/`.
+Veredito: o estilo sai igual ao do splash (casa de telha vermelha, curral, moitas,
+buriti verde-azulado), mas o img2img mantém o chão do recorte: nenhum objeto vem
+isolado em fundo branco, então nada entrou no jogo. A água e o campo saem como
+cena (margem, pedras), não como textura. Próxima rodada: recortar o objeto do
+splash, pintar o fundo de branco antes de ampliar e subir o denoise para ~0.7.
 
 Em aberto:
 - Day/night: `ciclo_dia_noite.gd` tinge a tela por hora; as cores acima são as do meio-dia.
 - Tronco das árvores novas sai verde-escuro (pouco marrom na paleta).
-- Avaliar o lote `s02` e trocar casa/buriti pelos gerados, se servirem.
+- Lote `s03`: img2img com base de fundo branco (casa, curral, moitas, buriti) para sair objeto isolado.
