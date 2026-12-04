@@ -274,6 +274,7 @@ python3 tools/splash_flora.py entrega/flora-splash --repo ../../Veredas-Farm
 python3 tools/splash_pinta.py out/kit-splash ../../Veredas-Farm/scenes/mundo/jogo.tscn
 python3 tools/splash_objetos.py entrega/flora-splash --repo ../../Veredas-Farm
 python3 tools/splash_construcoes.py ../../Veredas-Farm entrega/construcoes-splash --apply
+python3 tools/splash_gerados.py ../../Veredas-Farm
 ```
 
 `splash_pinta.py` só lê da cena a água e a trilha; o resto sai do ruído
@@ -354,7 +355,18 @@ isolado em fundo branco, então nada entrou no jogo. A água e o campo saem como
 cena (margem, pedras), não como textura. Próxima rodada: recortar o objeto do
 splash, pintar o fundo de branco antes de ampliar e subir o denoise para ~0.7.
 
+Lote `s03` (`specs/splash/s03.json`, bases em `specs/splash/bases3/`): img2img com
+o objeto em fundo branco. Base = sprite do jogo ampliado em nearest (casa 8x, galpão
+7x, buriti 11x), denoise 0.6-0.65; também casa e curral recortados do splash, 0.7.
+Todos saíram isolados e no estilo do splash. Entraram no jogo os que partiram do
+sprite do jogo, porque mantêm planta, ângulo e pé: casa (seed ...119), galpão
+(...750) e os dois buritis. `tools/splash_gerados.py <Veredas-Farm>` faz o caminho de
+volta (tira o branco, moda por bloco, 28 cores, paleta do splash) e grava por cima
+dos recoloridos em `entrega/construcoes-splash/` e `entrega/flora-splash/`.
+Casa e curral vindos do recorte do splash ficaram bons, mas têm outra planta;
+usar pede cena e colisão novas.
+
 Em aberto:
 - Day/night: `ciclo_dia_noite.gd` tinge a tela por hora; as cores acima são as do meio-dia.
 - Tronco das árvores novas sai verde-escuro (pouco marrom na paleta).
-- Lote `s03`: img2img com base de fundo branco (casa, curral, moitas, buriti) para sair objeto isolado.
+- Curral e casa pequena do lote `s03` (recorte do splash) estão fora do jogo; píer e cerca seguem só recoloridos.

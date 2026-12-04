@@ -1,0 +1,52 @@
+[
+ {
+  "name": "o-casa-jogo",
+  "template": "moss-pixel",
+  "base": "f3ae5176035c",
+  "set": {
+   "prompt": "a single small brazilian farmhouse, bright red clay tile gable roof, cream plaster walls, dark wooden door and windows, open porch with white columns and a yellow hammock, low stone base, 16-bit pixel art game object sprite for an isometric farming game, three-quarter view from above, warm orange and teal palette, dithered shading, centered, plain white background",
+   "denoise": "0.6"
+  },
+  "n": 2
+ },
+ {
+  "name": "o-casa-splash",
+  "template": "moss-pixel",
+  "base": "a2d7a3baec85",
+  "set": {
+   "prompt": "a single small brazilian farmhouse, bright red clay tile gable roof, cream plaster walls, dark wooden door and one window, low stone base, 16-bit pixel art game object sprite for an isometric farming game, three-quarter view from above, warm orange and teal palette, dithered shading, centered, plain white background",
+   "denoise": "0.7"
+  },
+  "n": 2
+ },
+ {
+  "name": "o-galpao",
+  "template": "moss-pixel",
+  "base": "83125649181d",
+  "set": {
+   "prompt": "a single wooden farm barn, golden yellow thatched straw gable roof, dark reddish brown plank walls, large double door, 16-bit pixel art game object sprite for an isometric farming game, three-quarter view from above, warm orange and teal palette, dithered shading, centered, plain white background",
+   "denoise": "0.6"
+  },
+  "n": 2
+ },
+ {
+  "name": "o-curral",
+  "template": "moss-pixel",
+  "base": "4fd54ac744e2",
+  "set": {
+   "prompt": "a wooden corral fence made of dark brown posts and two horizontal rails, square enclosure with an open gate, empty inside, 16-bit pixel art game object sprite for an isometric farming game, three-quarter view from above, warm orange and teal palette, dithered shading, centered, plain white background",
+   "denoise": "0.7"
+  },
+  "n": 1
+ },
+ {
+  "name": "o-buriti",
+  "template": "moss-pixel",
+  "base": "463a4e7cd26f",
+  "set": {
+   "prompt": "a single tall buriti palm tree, thin dark straight trunk, round crown of dark teal green fan leaves, bunches of red brown fruit under the crown, a few orange dry leaves hanging, 16-bit pixel art game object sprite for an isometric farming game, three-quarter view from above, warm orange and teal palette, dithered shading, centered, plain white background",
+   "denoise": "0.65"
+  },
+  "n": 2
+ }
+]
