@@ -1,0 +1,109 @@
+[
+ {
+  "name": "t-gold",
+  "template": "moss-pixel",
+  "set": {
+   "prompt": "top-down seamless texture of dry golden orange savanna grassland seen from high above, fine short straw with small scattered olive green tufts, 16-bit pixel art game terrain tile, dithered shading, flat even lighting, fills the entire frame, no objects, no border"
+  }
+ },
+ {
+  "name": "t-scrub",
+  "template": "moss-pixel",
+  "set": {
+   "prompt": "top-down seamless texture of low olive green cerrado scrub seen from high above, small round shrubs and grass clumps packed together, 16-bit pixel art game terrain tile, dithered shading, flat even lighting, fills the entire frame, no objects, no border"
+  }
+ },
+ {
+  "name": "t-lush",
+  "template": "moss-pixel",
+  "set": {
+   "prompt": "top-down seamless texture of dense dark green wet meadow with ferns and small leafy plants seen from high above, 16-bit pixel art game terrain tile, dithered shading, flat even lighting, fills the entire frame, no objects, no border"
+  }
+ },
+ {
+  "name": "t-road",
+  "template": "moss-pixel",
+  "set": {
+   "prompt": "top-down seamless texture of red laterite dirt road surface, orange red clay with fine cracks and tiny stones, 16-bit pixel art game terrain tile, dithered shading, flat even lighting, fills the entire frame, no objects, no border"
+  }
+ },
+ {
+  "name": "t-straw",
+  "template": "moss-pixel",
+  "set": {
+   "prompt": "top-down seamless texture of pale yellow dry straw field, flattened dry grass blades, 16-bit pixel art game terrain tile, dithered shading, flat even lighting, fills the entire frame, no objects, no border"
+  }
+ },
+ {
+  "name": "o-moita-laranja",
+  "template": "moss-pixel",
+  "n": 2,
+  "set": {
+   "prompt": "pixel art game sprite of a small round savanna bush with orange and red dry season leaves, isometric farming game, limited palette, dark outline, centered, plain white background"
+  }
+ },
+ {
+  "name": "o-moita-amarela",
+  "template": "moss-pixel",
+  "n": 2,
+  "set": {
+   "prompt": "pixel art game sprite of a small round shrub covered in bright yellow flowers, isometric farming game, limited palette, dark outline, centered, plain white background"
+  }
+ },
+ {
+  "name": "o-arbusto-oliva",
+  "template": "moss-pixel",
+  "n": 2,
+  "set": {
+   "prompt": "pixel art game sprite of a low olive green cerrado shrub with small leaves, isometric farming game, limited palette, dark outline, centered, plain white background"
+  }
+ },
+ {
+  "name": "o-capim-dourado",
+  "template": "moss-pixel",
+  "n": 2,
+  "set": {
+   "prompt": "pixel art game sprite of a tussock of tall golden dry grass with seed heads, isometric farming game, limited palette, dark outline, centered, plain white background"
+  }
+ },
+ {
+  "name": "o-arvore-torta",
+  "template": "moss-pixel",
+  "n": 2,
+  "set": {
+   "prompt": "pixel art game sprite of a twisted cerrado tree with thick dark gnarled trunk, crooked branches and a sparse flat dark green canopy, isometric farming game, limited palette, dark outline, centered, plain white background"
+  }
+ },
+ {
+  "name": "o-arvore-seca",
+  "template": "moss-pixel",
+  "n": 1,
+  "set": {
+   "prompt": "pixel art game sprite of a bare twisted dead savanna tree with dark crooked branches and no leaves, isometric farming game, limited palette, dark outline, centered, plain white background"
+  }
+ },
+ {
+  "name": "o-buriti",
+  "template": "moss-pixel",
+  "n": 2,
+  "set": {
+   "prompt": "pixel art game sprite of a tall buriti palm tree with a slender straight trunk, teal green fan fronds and a cluster of orange red fruit, isometric farming game, limited palette, dark outline, centered, plain white background"
+  }
+ },
+ {
+  "name": "o-caliandra",
+  "template": "moss-pixel",
+  "n": 1,
+  "set": {
+   "prompt": "pixel art game sprite of a small shrub with red pom pom flowers and dark green leaves, isometric farming game, limited palette, dark outline, centered, plain white background"
+  }
+ },
+ {
+  "name": "o-cupinzeiro",
+  "template": "moss-pixel",
+  "n": 1,
+  "set": {
+   "prompt": "pixel art game sprite of a red orange clay termite mound, tall and lumpy, isometric farming game, limited palette, dark outline, centered, plain white background"
+  }
+ }
+]

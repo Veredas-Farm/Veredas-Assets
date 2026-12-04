@@ -247,3 +247,109 @@ Conclusões:
   moss-iso, moss-sentence, flux sem LoRA > sd15-pixel.
 - Nenhum supera o conjunto atual de forma geral; servem para variantes e redesenho pontual.
   Tabela, receitas e ids em `out/sweep/RELATORIO.md`; folhas por asset em `out/sweep/<asset>.png`, visão geral `out/sweep/resumo.png`.
+
+## Jogo com a cara do splash (2026-12-04)
+
+Objetivo: o chão, as plantas e as pedras do jogo parecidos com o fundo do menu
+(`sprites/menu/aerial_valley.png`: vale em ocre e laranja, rio turquesa, mata
+verde na margem, estrada vermelha). Personagens e construções não mudam.
+
+| Caminho | Conteúdo |
+| :-- | :-- |
+| `tools/splash.py` | kit de terreno com as rampas do splash (`RAMPS`), no layout de atlas que o jogo usa |
+| `tools/splash_pinta.py` | repinta `TerrainLayer` e `DecorLayer` do `jogo.tscn` e ajusta o TileSet |
+| `tools/splash_flora.py` | leva plantas e pedras para a paleta do splash; `--repo` troca os caminhos nas cenas |
+| `tools/splash_shot.gd` | script do Godot que tira os prints do jogo (meio-dia, jogador em células dadas) |
+| `tools/splash_map.py` | render do mapa do `jogo.tscn` com um kit (prévia sem abrir o Godot) |
+| `kit-splash.json` | texturas do kit (as do `kit-moss.json`) |
+| `entrega/terreno-splash/`, `entrega/flora-splash/` | o que o jogo carrega |
+| `entrega/mapas/splash-*` | mapa antes e depois, prints do jogo no Godot |
+
+Refazer tudo (a partir de `ensaio/`):
+
+```sh
+python3 tools/splash.py out/kit-splash
+cp out/kit-splash/{terrain,decor}_atlas.{png,json} entrega/terreno-splash/
+python3 tools/splash_flora.py entrega/flora-splash --repo ../../Veredas-Farm
+python3 tools/splash_pinta.py out/kit-splash ../../Veredas-Farm/scenes/mundo/jogo.tscn
+python3 tools/splash_objetos.py entrega/flora-splash --repo ../../Veredas-Farm
+python3 tools/splash_construcoes.py ../../Veredas-Farm entrega/construcoes-splash --apply
+```
+
+`splash_pinta.py` só lê da cena a água e a trilha; o resto sai do ruído
+(`--seed`). Rodar de novo na cena já repintada dá a mesma cena, byte a byte.
+
+Decisões:
+- Cor: 64 cores do splash. Cada terreno tem uma rampa escolhida à mão; o
+  pipeline do kit (`remap.build`) só fornece a luminância da textura. Capim
+  dourado em 6 tons, trilha vermelha em 6, palha, úmida e cerradinho em 4.
+- Atlas: as linhas 0-20 têm o mesmo terreno e os mesmos cantos de
+  `entrega/terreno-moss-agua` (conferido a cada geração), então o TileSet do
+  jogo, a animação da água e as coordenadas que os scripts usam continuam
+  valendo. Linhas 21-24 são novas (cerradinho).
+- Margem: nas linhas 18-20 a terra junto da água é desenhada com a rampa da
+  úmida. O terrain set do jogo ainda a chama de `Grass`; o autotile do editor
+  funciona, mas quem pintar água à mão precisa pôr úmida em volta.
+- Mapa: terreno por vértice, com ruído. Úmida numa faixa de 2 a 9 células da
+  água e em capões; cerradinho em manchas médias; palha em manchas pequenas.
+  Uma volta de capim separa terrenos diferentes (só há transição com o capim).
+- TileSet: palha, úmida e as transições não tinham `type = "grass"`, então não
+  dava para arar nem nascia flora neles. Agora todo tile de chão tem.
+- Plantas: troca para a cor mais próxima da paleta em CIELAB. Flor roxa, rosa e
+  branca fica como está (o splash não tem essas cores). Arbusto roxo vira moita
+  laranja, arbusto florido ganha flor amarela, pedra cinza esquenta, buriti
+  puxa para o verde-azulado.
+- Decoração: tufos verdes sobre o capim (rampa `decor`); metade das moitas e
+  touceiras em vermelho e laranja (`AUTUMN`), como as moitas da beira do rio.
+
+Gerações (`specs/splash/s01.json`, `runs/s01/`, moss-pixel): texturas de capim
+dourado, cerradinho e úmida vistas de cima. Não entraram no kit: o capim
+dourado tem faixas horizontais que a projeção transforma em hachura diagonal
+(pior que a textura atual); cerradinho e úmida ficam equivalentes às atuais.
+Os objetos da mesma spec (`runs/s01/o-*.png`, 1024 px) foram reduzidos com
+`objects/pipeline.py ground <png> --fit <WxH> --variants box,repix --outline none
+--palette ../sprites/menu/aerial_valley.png --palette-tol 0 --largest --out
+objects/out/splash/<WxH>` (30x26 moitas e capim, 40x36 arbusto e caliandra,
+30x36 cupinzeiro, 72x88 árvores). A variante `box` foi a usada.
+`tools/splash_objetos.py entrega/flora-splash --repo <Veredas-Farm>`, rodado
+depois de `splash_flora.py`, faz o resto:
+- `arbusto.png` e `arbusto_florido.png` passam a ser a moita laranja e a de
+  flor amarela, na mesma tela de 32x32 (cenas sem mudança).
+- Flora nova, com cena em `scenes/natureza/` e `WorldNodeResource` em
+  `data/environment/worldnode/`: `capim_dourado` e `arbusto_oliva`
+  (atravessáveis, facão, dão capim), `cupinzeiro` (picareta, pedra),
+  `arvore_torta` e `arvore_seca_pe` (machado, madeira). Vida, saque e
+  quantidade estão na tabela `NOVOS` do script e são chute de balanceamento.
+- Só aparece em mundo novo: save antigo restaura a flora gravada.
+- Ficaram de fora buriti e caliandra (o jogo já tem buritis com fases).
+Prévia: `entrega/mapas/splash-jogo-flora-nova.png`.
+A textura de estrada saiu como calçamento de pedra e a de palha em fileiras
+verticais; nenhuma serve.
+
+Como os prints foram feitos: cópia do projeto em `$TMPDIR`, `HOME` separado
+(o jogo carrega o save de `user://`), `--headless --import` e depois
+`xvfb-run ... -s shot.gd`, que abre o `jogo.tscn`, põe meio-dia e move o
+jogador.
+
+Construções (`tools/splash_construcoes.py <Veredas-Farm> entrega/construcoes-splash --apply`):
+casa, galpão, píer e cerca saem do repositório do jogo, mudam só de cor e a cena
+`jogo.tscn` passa a apontar para `entrega/construcoes-splash/`. Casa e cerca: cinza
+vira pedra quente e depois cor mais próxima da paleta. Galpão e píer: a paleta quase
+não tem marrom, então a cor mais próxima achatava as tábuas; usam rampa pela ordem
+de luminância (`WOOD` para tábua, `STRAW` para palha).
+
+Estrada: a rampa `path` perdeu o vermelho mais escuro (142,32,38) e repete o
+laranja-queimado (217,91,12); o contraste interno caiu.
+
+Água: o jogo usa um único tile de água com 6 quadros em fase aleatória, então
+qualquer mancha vira padrão repetido. `splash.calm_water` deixa nos tiles puros só
+os traços de 1 px de altura; a água fica quase lisa, como o rio do splash.
+
+Lote `s02` (`specs/splash/s02.json`): img2img do moss-pixel sobre recortes do splash
+ampliados em nearest (`specs/splash/bases/`, 64 px -> 1024): casa, buriti, moitas,
+curral, textura de água e de campo. Resultado em `runs/s02/`.
+
+Em aberto:
+- Day/night: `ciclo_dia_noite.gd` tinge a tela por hora; as cores acima são as do meio-dia.
+- Tronco das árvores novas sai verde-escuro (pouco marrom na paleta).
+- Avaliar o lote `s02` e trocar casa/buriti pelos gerados, se servirem.

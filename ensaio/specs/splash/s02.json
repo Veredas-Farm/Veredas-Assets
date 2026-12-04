@@ -1,0 +1,62 @@
+[
+ {
+  "name": "o-casa",
+  "template": "moss-pixel",
+  "base": "b056c57f5f36",
+  "set": {
+   "prompt": "a single small brazilian farmhouse, red clay tile gable roof, cream plaster walls, dark wooden door and one window, low stone base, 16-bit pixel art game object sprite for an isometric farming game, three-quarter view from above, warm orange and teal palette, centered, plain white background",
+   "denoise": "0.6"
+  },
+  "n": 2
+ },
+ {
+  "name": "o-buriti",
+  "template": "moss-pixel",
+  "base": "c40f6045390a",
+  "set": {
+   "prompt": "a single tall buriti palm tree, thin dark straight trunk, round crown of dark teal green fan leaves, a few orange dry leaves hanging, 16-bit pixel art game object sprite for an isometric farming game, three-quarter view from above, warm orange and teal palette, centered, plain white background",
+   "denoise": "0.65"
+  },
+  "n": 2
+ },
+ {
+  "name": "o-moitas",
+  "template": "moss-pixel",
+  "base": "34a6de44d69b",
+  "set": {
+   "prompt": "a cluster of round savanna bushes, one orange, one red, one golden yellow, olive green undergrowth at the base, 16-bit pixel art game object sprite for an isometric farming game, three-quarter view from above, warm orange and teal palette, centered, plain white background",
+   "denoise": "0.65"
+  },
+  "n": 2
+ },
+ {
+  "name": "o-curral",
+  "template": "moss-pixel",
+  "base": "1033ec378003",
+  "set": {
+   "prompt": "a wooden corral fence made of dark brown posts and two horizontal rails, rectangular enclosure with an open gate, bare orange dirt inside, 16-bit pixel art game object sprite for an isometric farming game, three-quarter view from above, warm orange and teal palette, centered, plain white background",
+   "denoise": "0.55"
+  },
+  "n": 1
+ },
+ {
+  "name": "t-agua",
+  "template": "moss-pixel",
+  "base": "c92100943577",
+  "set": {
+   "prompt": "top-down seamless texture of calm turquoise teal river water, flat color with a few short darker teal ripple strokes and small lighter highlights, 16-bit pixel art game terrain tile, dithered shading, flat even lighting, fills the entire frame, no objects, no border",
+   "denoise": "0.6"
+  },
+  "n": 2
+ },
+ {
+  "name": "t-campo",
+  "template": "moss-pixel",
+  "base": "8dcad255f2a3",
+  "set": {
+   "prompt": "top-down seamless texture of dry golden orange savanna ground, flat warm orange with soft lighter yellow patches and sparse tiny dark specks, 16-bit pixel art game terrain tile, dithered shading, flat even lighting, fills the entire frame, no objects, no border",
+   "denoise": "0.55"
+  },
+  "n": 2
+ }
+]

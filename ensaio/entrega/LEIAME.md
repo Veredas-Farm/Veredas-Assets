@@ -15,6 +15,9 @@ repositório do jogo; os caminhos `res://` abaixo são sugestões.
 | `terreno-agua/` | kit da variante G: água como terreno de canto (margem orgânica com espuma), dentro do terrain set; dispensa `margem.gd`. Pintar água com 2+ células de largura |
 | `terreno-agua/decor_*` | camada de decoração (TileMapLayer por cima do terreno, mesmo z): tufos, flores, trevo, seixos, folhas, rachaduras, buracos, poças, capim entre sulcos. O atlas do terreno também tem tons quente/frio (`grass_tone_*`, fora do terrain set; escolhidos por ruído nos vértices em `tools/aplicar_kit_jogo.py`) |
 | `terreno-moss-agua/` | o mesmo, com as texturas do moss-pixel |
+| `terreno-splash/` | kit na paleta do splash do menu, mesmo layout de `terreno-moss-agua` nas linhas 0-20 mais o cerradinho (21-24); `decor_atlas.png` no layout de `terreno-agua`. É o que a branch `ensaio/splash` do jogo carrega (ver README, seção do splash) |
+| `flora-splash/` | plantas e pedras do jogo na paleta do splash, mesmos nomes e tamanhos dos originais; mais a flora nova do lote `s01` (capim dourado, arbusto oliva, cupinzeiro, árvore torta e seca) |
+| `construcoes-splash/` | casa, galpão, píer e cerca do jogo na paleta do splash, mesmos tamanhos |
 | `objetos/crops/` | 7 cultivos com estágios (último = seco) e `.json` com retângulo e pé de cada estágio |
 | `objetos/objects/` | cagaita (3 formas, florida, seca, só folhas), cupinzeiro (alto e baixo), ipê amarelo e roxo, cerca de aroeira (peça repetível na diagonal, `next` no .json), pilão, moinho d'água, carro de boi, carroças, reboque; `.json` com o pé |
 | `objetos/fases/` | árvores em fases com tronco, tela e pé idênticos (inpaint só na copa): ipê amarelo e roxo (florido, verde, seco, brotando), cagaita, pequi e baru (florida, fruto verde, maduro, folhada); `_repix` = mesma fase reduzida com repixelate, para comparar. Prévia em `objetos/fases_preview.png` e `objetos/fases.gif` |
