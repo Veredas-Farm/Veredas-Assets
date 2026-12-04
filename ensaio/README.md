@@ -271,7 +271,7 @@ Refazer tudo (a partir de `ensaio/`):
 python3 tools/splash.py out/kit-splash
 cp out/kit-splash/{terrain,decor}_atlas.{png,json} entrega/terreno-splash/
 python3 tools/splash_flora.py entrega/flora-splash --repo ../../Veredas-Farm
-python3 tools/splash_pinta.py out/kit-splash ../../Veredas-Farm/scenes/mundo/jogo.tscn
+python3 tools/splash_pinta.py out/kit-splash ../../Veredas-Farm/scenes/mundo/jogo.tscn --rio
 python3 tools/splash_objetos.py entrega/flora-splash --repo ../../Veredas-Farm
 python3 tools/splash_construcoes.py ../../Veredas-Farm entrega/construcoes-splash --apply
 python3 tools/splash_gerados.py ../../Veredas-Farm
@@ -366,7 +366,7 @@ dos recoloridos em `entrega/construcoes-splash/` e `entrega/flora-splash/`.
 Casa e curral vindos do recorte do splash ficaram bons, mas têm outra planta;
 usar pede cena e colisão novas.
 
-Experimento do rio (branch `ensaio/splash-rio` nos dois repositórios):
+Rio (começou como experimento na branch `ensaio/splash-rio`; entrou na `ensaio/splash` em 2026-12-04):
 `splash_pinta.py ... --rio` troca o lago da borda noroeste por um rio de 5 a 9
 células de largura que serpenteia de norte a sul (`RIO`, pontos do eixo). O eixo
 passa pelo píer, fica a oeste da estrada e da casa, e tem terra nas duas margens.
